@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запас деревини · PathFinder</title>
+  <link rel="stylesheet" href="leaflet.css">
+  <link rel="stylesheet" href="app.css">
+  <script defer src="leaflet.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Запас деревини</h1>
+    <span id="source">PathFinder Vol</span>
+  </header>
+  <main>
+    <aside>
+      <section aria-labelledby="file-heading">
+        <h2 id="file-heading">GeoTIFF PathFinder</h2>
+        <button id="pick" class="primary" type="button">Вибрати файл…</button>
+        <form id="path-form">
+          <label for="file-path">Шлях до файла</label>
+          <div class="row">
+            <input id="file-path" type="text" spellcheck="false" autocomplete="off" placeholder="C:\…\PathFinder_Vol.tif">
+            <button id="open" type="submit">Відкрити</button>
+          </div>
+        </form>
+        <p id="file-note" class="note" aria-live="polite"></p>
+      </section>
+      <section aria-labelledby="draw-heading">
+        <h2 id="draw-heading">Вибір ділянки</h2>
+        <div class="row">
+          <button id="rectangle" type="button" aria-pressed="false" disabled>Прямокутник</button>
+          <button id="polygon" type="button" aria-pressed="false" disabled>Полігон</button>
+          <button id="freehand" type="button" aria-pressed="false" disabled>Від руки</button>
+        </div>
+        <div id="draw-actions" class="row">
+          <button id="finish" type="button" hidden disabled>Завершити полігон</button>
+          <button id="clear" type="button" hidden>Скинути</button>
+        </div>
+        <p id="draw-note" class="note" aria-live="polite">Відкрийте GeoTIFF і наблизьте місце на карті.</p>
+        <form id="location-form">
+          <label for="location">Перейти до координат</label>
+          <div class="row">
+            <input id="location" type="text" spellcheck="false" autocomplete="off" placeholder="56.481439, 23.376058">
+            <button type="submit">Перейти</button>
+          </div>
+        </form>
+      </section>
+      <section class="results" aria-labelledby="results-heading">
+        <h2 id="results-heading">Запас на ділянці</h2>
+        <div id="results" aria-live="polite">
+          <p class="note" id="result-message">Результат з’явиться після виділення ділянки.</p>
+          <p id="total" hidden></p>
+          <dl id="metrics" hidden></dl>
+        </div>
+      </section>
+    </aside>
+    <div class="map-panel">
+      <div id="map" aria-label="Карта вибору лісової ділянки"></div>
+      <div class="map-tools">
+        <button id="fit" type="button" disabled>До меж файла</button>
+        <p id="map-note" hidden>Підкладка OpenStreetMap недоступна.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
